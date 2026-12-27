@@ -35,6 +35,9 @@ export function applyShot(app) {
       app.compare.aggressionX = 0.1;
       app.compare.aggressionY = 0.6;
       return 'compare';
+    case 'dev':
+      app.tab = 'dev';
+      return 'dev';
     default:
       return null;
   }

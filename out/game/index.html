@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable sealed-bid duel arena</title>
+<style>
+  :root {
+    --bg: #10141c; --panel: #1a2130; --line: #2c3547; --ink: #e8edf6;
+    --dim: #93a1b8; --a: #4f9dff; --b: #ffb454; --win: #3ecf8e; --none: #6b7688;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+  .top { display: flex; align-items: baseline; gap: 14px; padding: 14px 20px 4px; }
+  .top h1 { margin: 0; font-size: 26px; letter-spacing: 1px; }
+  .tagline { color: var(--dim); font-size: 13px; }
+  .tabs { display: flex; gap: 6px; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+  .tab { background: var(--panel); color: var(--dim); border: 1px solid var(--line); padding: 7px 14px; border-radius: 6px; cursor: pointer; font: inherit; }
+  .tab.active { color: var(--ink); border-color: var(--a); background: #20304a; }
+  #root { padding: 16px 20px 40px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .controls label { color: var(--dim); font-size: 13px; display: flex; gap: 6px; align-items: center; }
+  input, select { background: #0d111a; color: var(--ink); border: 1px solid var(--line); border-radius: 5px; padding: 5px 8px; font: inherit; width: 110px; }
+  button { font: inherit; }
+  .controls button { background: #24314b; color: var(--ink); border: 1px solid #3a4a6b; border-radius: 5px; padding: 6px 12px; cursor: pointer; }
+  .controls button:hover { background: #2c3c5d; }
+  .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .huge { font-size: 48px; font-weight: 700; color: var(--ink); letter-spacing: 1px; line-height: 1.15; }
+  .big { font-size: 22px; font-weight: 600; }
+  .small { font-size: 12px; color: var(--dim); }
+  .duel-head { display: flex; flex-wrap: wrap; gap: 8px 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; align-items: center; }
+  .replay-head { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin-bottom: 14px; }
+  .scorecard { display: flex; gap: 16px; margin-bottom: 14px; }
+  .scorecol { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+  .scorecol h3 { margin: 0 0 6px; color: var(--a); }
+  .scorecol:last-child h3 { color: var(--b); }
+  .score { font-size: 30px; font-weight: 700; margin-bottom: 8px; }
+  .capbar { height: 12px; background: #0d111a; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+  .capfill { height: 100%; background: var(--a); }
+  .capfill.b { background: var(--b); }
+  .ordercard { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; margin-bottom: 12px; }
+  .ordercard h2 { margin: 0 0 8px; font-size: 18px; }
+  .bids { display: flex; gap: 26px; margin: 8px 0; }
+  .verdict { color: var(--win); font-weight: 600; }
+  .verdict.none { color: var(--none); }
+  .strip { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cell { width: 34px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: #0d111a; border: 1px solid var(--line); font-size: 11px; font-family: ui-monospace, monospace; color: var(--dim); }
+  .cell.won.A { background: #16324d; color: var(--a); border-color: var(--a); }
+  .cell.won.B { background: #3d2c14; color: var(--b); border-color: var(--b); }
+  .cell.none { color: var(--none); }
+  .cell.future { opacity: .45; }
+  .final { color: var(--win); font-weight: 700; }
+  .hint { color: var(--dim); font-size: 13px; max-width: 70em; }
+  .lbtable { border-collapse: collapse; margin: 10px 0 18px; min-width: 620px; }
+  .lbtable th, .lbtable td { border: 1px solid var(--line); padding: 6px 14px; text-align: left; }
+  .lbtable th { background: var(--panel); color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+  .lbtable tbody tr:first-child { background: #17222f; }
+  pre.code { background: #0d111a; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow: auto; max-width: 60em; font-size: 13px; line-height: 1.5; }
+  textarea.logbox { width: 100%; height: 170px; background: #0d111a; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-family: ui-monospace, monospace; font-size: 12px; }
+  h2 { margin-top: 4px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
